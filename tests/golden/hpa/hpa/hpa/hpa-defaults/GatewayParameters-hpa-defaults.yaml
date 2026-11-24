@@ -1,0 +1,20 @@
+apiVersion: microgateway.airlock.com/v1alpha1
+kind: GatewayParameters
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+  name: hpa-defaults
+  namespace: hpa-defaults
+spec:
+  kubernetes:
+    deployment:
+      placement:
+        affinity:
+          podAntiAffinity:
+            preferredDuringSchedulingIgnoredDuringExecution:
+              - podAffinityTerm:
+                  labelSelector:
+                    matchLabels:
+                      gateway.networking.k8s.io/gateway-name: hpa-defaults
+                  topologyKey: kubernetes.io/hostname
+                weight: 100

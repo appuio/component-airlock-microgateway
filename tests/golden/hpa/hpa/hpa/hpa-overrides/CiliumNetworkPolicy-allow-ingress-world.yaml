@@ -1,0 +1,13 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-ingress-world
+  namespace: hpa-overrides
+spec:
+  endpointSelector:
+    matchLabels:
+      gateway.networking.k8s.io/gateway-name: hpa-overrides
+      microgateway.airlock.com/managedBy: ''
+  ingress:
+    - fromEntities:
+        - world
