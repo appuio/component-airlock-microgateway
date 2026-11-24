@@ -52,6 +52,22 @@ local egressNetpol(name='') = {
   },
 };
 
+local hpa(name='') = {
+  apiVersion: 'autoscaling/v2',
+  kind: 'HorizontalPodAutoscaler',
+  metadata: {
+    namespace: name,
+    name: name,
+  },
+  spec: {
+    scaleTargetRef: {
+      apiVersion: 'apps/v1',
+      kind: 'Deployment',
+      name: name,
+    },
+  },
+};
+
 local namespaces = {
   ['%s/Namespace' % instance.key]: kube.Namespace(instance.key) {
     metadata+: {
@@ -145,6 +161,37 @@ local toFiles(objects) = {
   for object in objects
 };
 
+// https://docs.airlock.com/microgateway/5.2/configuration-guides/setup/high-availability-and-autoscaling/
+local hpaOverrides(name) = {
+  spec: {
+    kubernetes: {
+      deployment: {
+        replicas: null,
+        placement: {
+          affinity: {
+            podAntiAffinity: {
+              requiredDuringSchedulingIgnoredDuringExecution: null,
+              preferredDuringSchedulingIgnoredDuringExecution: [
+                {
+                  weight: 100,
+                  podAffinityTerm: {
+                    labelSelector: {
+                      matchLabels: {
+                        'gateway.networking.k8s.io/gateway-name': name,
+                      },
+                    },
+                    topologyKey: 'kubernetes.io/hostname',
+                  },
+                },
+              ],
+            },
+          },
+        },
+      },
+    },
+  },
+};
+
 local resource(field, generator, name) =
   std.mergePatch(
     generator(kube.hyphenate(name)) + com.makeMergeable(
@@ -166,9 +213,19 @@ local gatewayCNPs(instance) =
   ] else [];
 
 local instanceObjects(instance) =
+  local hpaObj = resource('hpa', hpa, instance.key);
+  local has_hpa = hpaObj.enabled;
+  local gwParams =
+    if has_hpa then
+      std.mergePatch(
+        resource('gatewayParameters', gw.GatewayParameters, instance.key),
+        hpaOverrides(instance.key)
+      )
+    else
+      resource('gatewayParameters', gw.GatewayParameters, instance.key);
   [
     resource('gateway', gw.Gateway, instance.key),
-    resource('gatewayParameters', gw.GatewayParameters, instance.key),
+    gwParams,
     resource('httpRedirect', httpRoute, instance.key),
     resource('pdb', pdb, instance.key),
     resource('egressNetpol', egressNetpol, instance.key),
@@ -176,7 +233,8 @@ local instanceObjects(instance) =
     redisProviderFor(instance.key),
   ] + gatewayCNPs(instance)
   + btlspolicycnp.forInstance(instance.key)
-  + redisSecretSync.resources(instance.key, redisProviderFor(instance.key));
+  + redisSecretSync.resources(instance.key, redisProviderFor(instance.key))
+  + (if has_hpa then [ std.mergePatch(hpaObj, { enabled: null }) ] else []);
 
 // All per-instance resources, generated in an instance-outer loop
 local instanceResources = std.flatMap(instanceObjects, std.objectKeysValues(params.instances));

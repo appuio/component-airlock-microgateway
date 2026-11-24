@@ -57,4 +57,4 @@ KUBENT_DOCKER   ?= $(DOCKER_CMD) $(DOCKER_ARGS) $(root_volume) --entrypoint=/app
 
 instance ?= defaults
 espejote_instance ?= redisSecretSync
-test_instances = tests/defaults.yml tests/multiple_instances.yml tests/live_example_dev.yml tests/sessionStoreMonitoring.yml tests/monitoring.yml tests/redisSecretSync.yml
+test_instances = tests/defaults.yml tests/multiple_instances.yml tests/live_example_dev.yml tests/sessionStoreMonitoring.yml tests/monitoring.yml tests/redisSecretSync.yml tests/hpa.yml
