@@ -6,7 +6,7 @@
       espejote.io/source-service: external-backend
     labels:
       espejote.io/managed-resource: backendtlspolicy-cnp
-    name: c29b21042dea9eac0e6a-external-backend
+    name: external-backend-c29b21042dea9eac0e6a
     namespace: test-gateway-default-enabled
   spec:
     egress:
@@ -28,7 +28,7 @@
       espejote.io/source-service: loose-end
     labels:
       espejote.io/managed-resource: backendtlspolicy-cnp
-    name: 46c0ef1fda413a403b89-loose-end
+    name: loose-end-46c0ef1fda413a403b89
     namespace: test-gateway-default-enabled
   spec:
     egress:
@@ -50,7 +50,7 @@
       espejote.io/source-service: portless
     labels:
       espejote.io/managed-resource: backendtlspolicy-cnp
-    name: 4455138c4b5ea68d9a4e-portless
+    name: portless-4455138c4b5ea68d9a4e
     namespace: test-gateway-default-enabled
   spec:
     egress:

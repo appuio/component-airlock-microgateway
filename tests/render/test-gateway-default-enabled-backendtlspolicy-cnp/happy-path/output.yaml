@@ -6,7 +6,7 @@
       espejote.io/source-service: external-backend
     labels:
       espejote.io/managed-resource: backendtlspolicy-cnp
-    name: c29b21042dea9eac0e6a-external-backend
+    name: external-backend-c29b21042dea9eac0e6a
     namespace: test-gateway-default-enabled
   spec:
     egress:
@@ -28,7 +28,7 @@
       espejote.io/source-service: external-backend-2
     labels:
       espejote.io/managed-resource: backendtlspolicy-cnp
-    name: cd26f55d9469332f8427-external-backend-2
+    name: external-backend-2-cd26f55d9469332f8427
     namespace: test-gateway-default-enabled
   spec:
     egress:

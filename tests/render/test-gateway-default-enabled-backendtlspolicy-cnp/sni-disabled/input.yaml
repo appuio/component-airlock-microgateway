@@ -1,7 +1,7 @@
 # Scenario sni-disabled — a referenced Service labeled
 # microgateway.vshn.io/enable-sni-check: "false" renders the DNS shape but
 # keeps the targetRef's port selection (sectionName: https -> only 443, not the
-# unselected 8443), no serverNames, under the same deterministic hash name.
+# unselected 8443), no serverNames, under the same deterministic name (service-name + '-' + hash).
 triggers:
   - {}
 context:
