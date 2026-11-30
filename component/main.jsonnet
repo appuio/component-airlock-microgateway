@@ -141,7 +141,7 @@ local GatewayCNPIngress(name) =
   };
 
 local toFiles(objects) = {
-  ['%s/%s-%s' % [ object.metadata.namespace, object.kind, object.metadata.name ]]: object
+  ['%s/%s-%s' % [ std.get(object.metadata, 'namespace', 'cluster'), object.kind, object.metadata.name ]]: object
   for object in objects
 };
 
