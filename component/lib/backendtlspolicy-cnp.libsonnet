@@ -124,6 +124,29 @@ local roleBinding(name, namespace, roleName, saNamespace) = {
   } ],
 };
 
+local clusterRole(name, rules) = {
+  apiVersion: 'rbac.authorization.k8s.io/v1',
+  kind: 'ClusterRole',
+  metadata: { name: name },
+  rules: rules,
+};
+
+local clusterRoleBinding(name, roleName, saNamespace) = {
+  apiVersion: 'rbac.authorization.k8s.io/v1',
+  kind: 'ClusterRoleBinding',
+  metadata: { name: name },
+  roleRef: {
+    apiGroup: 'rbac.authorization.k8s.io',
+    kind: 'ClusterRole',
+    name: roleName,
+  },
+  subjects: [ {
+    kind: 'ServiceAccount',
+    name: saName,
+    namespace: saNamespace,
+  } ],
+};
+
 local instanceObjects(instanceName) =
   local cfg = config(instanceName);
   assert std.isString(cfg.sourceNamespace) && cfg.sourceNamespace != '' : 'backendTLSPolicyCNP.sourceNamespace must be set for enabled instance ' + instanceName;
@@ -183,7 +206,7 @@ local instanceObjects(instanceName) =
       },
     ]),
     roleBinding(saName, gateway, saName, gateway),
-    role(sourceRoleName, source, [
+    clusterRole(sourceRoleName, [
       {
         apiGroups: [ '' ],
         resources: [ 'services' ],
@@ -195,9 +218,7 @@ local instanceObjects(instanceName) =
         verbs: [ 'get', 'list', 'watch' ],
       },
     ]),
-    // The Role and its binding are named per-instance: one Role per instance
-    // lives in the shared source namespace.
-    roleBinding(sourceRoleName, source, sourceRoleName, gateway),
+    clusterRoleBinding(sourceRoleName, sourceRoleName, gateway),
   ];
 
 {
