@@ -6,7 +6,7 @@ local params = inv.parameters.airlock_microgateway;
 local mrName = 'backendtlspolicy-cnp';
 local saName = 'espejote-btlspolicy-cnp';
 
-// Rendered CNPs are named sha256(service-name)[:20] + '-' + service-name, so several
+// Rendered CNPs are named service-name + '-' + sha256(service-name)[:20], so several
 // instances watching the same source namespace produce the same names in different
 // (their own) target namespaces; GC is label+namespace scoped, so they never interfere.
 local template = |||
@@ -34,12 +34,12 @@ local template = |||
 
   local cnpBody(svc, egress) =
     local hash = std.substr(std.sha256(svc.metadata.name), 0, 20);
-    local hashed = hash + '-' + std.substr(svc.metadata.name, 0, 63 - std.length(hash) - 1);
+    local hashed = std.substr(svc.metadata.name, 0, 63 - std.length(hash) - 1) + '-' + hash;
     {
       apiVersion: 'cilium.io/v2',
       kind: 'CiliumNetworkPolicy',
       metadata: {
-        name: if std.endsWith(hashed, '-') then std.substr(hashed, 0, std.length(hashed) - 1) else hashed,
+        name: hashed,
         namespace: '%(target)s',
         labels: { 'espejote.io/managed-resource': '%(label)s' },
         annotations: { 'espejote.io/source-service': svc.metadata.name },
