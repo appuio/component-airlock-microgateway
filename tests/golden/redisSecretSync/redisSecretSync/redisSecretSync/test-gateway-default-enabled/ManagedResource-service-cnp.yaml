@@ -58,7 +58,10 @@ spec:
           name: hashed,
           namespace: 'test-gateway-default-enabled',
           labels: { 'espejote.io/managed-resource': 'service-cnp' },
-          annotations: { 'espejote.io/source-service': svc.metadata.name },
+          annotations: {
+            'espejote.io/source-service': svc.metadata.name,
+            'espejote.io/source-namespace': svc.metadata.namespace
+          },
         },
         spec: {
           endpointSelector: {

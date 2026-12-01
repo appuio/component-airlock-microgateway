@@ -3,6 +3,7 @@
   kind: CiliumNetworkPolicy
   metadata:
     annotations:
+      espejote.io/source-namespace: source
       espejote.io/source-service: payments-external-api-gateway-backend-eu-central-1-prod-01
     labels:
       espejote.io/managed-resource: service-cnp
@@ -23,6 +24,7 @@
   kind: CiliumNetworkPolicy
   metadata:
     annotations:
+      espejote.io/source-namespace: source
       espejote.io/source-service: payments-external-apis-gateway-backend-eu-central-1-prod-01
     labels:
       espejote.io/managed-resource: service-cnp

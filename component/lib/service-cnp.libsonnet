@@ -43,7 +43,10 @@ local template = |||
         name: hashed,
         namespace: '%(target)s',
         labels: { 'espejote.io/managed-resource': '%(label)s' },
-        annotations: { 'espejote.io/source-service': svc.metadata.name },
+        annotations: {
+          'espejote.io/source-service': svc.metadata.name,
+          'espejote.io/source-namespace': svc.metadata.namespace
+        },
       },
       spec: {
         endpointSelector: {
