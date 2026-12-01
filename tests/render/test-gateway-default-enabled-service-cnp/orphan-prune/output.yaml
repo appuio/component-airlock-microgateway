@@ -5,7 +5,7 @@
     annotations:
       espejote.io/source-service: external-backend
     labels:
-      espejote.io/managed-resource: backendtlspolicy-cnp
+      espejote.io/managed-resource: service-cnp
     name: external-backend-c29b21042dea9eac0e6a
     namespace: test-gateway-default-enabled
   spec:
@@ -27,7 +27,7 @@
     annotations:
       espejote.io/source-service: external-backend-2
     labels:
-      espejote.io/managed-resource: backendtlspolicy-cnp
+      espejote.io/managed-resource: service-cnp
     name: external-backend-2-cd26f55d9469332f8427
     namespace: test-gateway-default-enabled
   spec:
@@ -49,7 +49,7 @@
   kind: CiliumNetworkPolicy
   metadata:
     labels:
-      espejote.io/managed-resource: backendtlspolicy-cnp
+      espejote.io/managed-resource: service-cnp
     name: external-backend-tls
     namespace: test-gateway-default-enabled
   spec:

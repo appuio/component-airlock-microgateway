@@ -23,4 +23,4 @@ ignore: |
   vendor/
   compiled/
   # espejote dumps indentless sequences; goldens live in case dirs below
-  tests/render/test-gateway-default-enabled-backendtlspolicy-cnp/
+  tests/render/test-gateway-default-enabled-service-cnp/

@@ -1,6 +1,6 @@
 # Render-test scenarios
 
-Offline golden-file tests for the `backendtlspolicy-cnp` ManagedResource. Each case here is a directory `<case>/input.yaml` containing a single YAML
+Offline golden-file tests for the `service-cnp` ManagedResource. Each case here is a directory `<case>/input.yaml` containing a single YAML
 document shaped like a real cluster snapshot, with its golden at
 `<case>/output.yaml`:
 
@@ -19,11 +19,11 @@ libraries: {}
 ```
 
 The suite is run by `make test-espejote` (or
-`make test-espejote-one -e MR=test-gateway-default-enabled-backendtlspolicy-cnp`),
+`make test-espejote-one -e MR=test-gateway-default-enabled-service-cnp`),
 which invokes this suite's `run.sh` with the dockerized `ESPEJOTE_CMD`; drift
 from the committed goldens fails the script directly. Regenerate goldens with
 `make gen-espejote` or
-`bash tests/render/test-gateway-default-enabled-backendtlspolicy-cnp/run.sh --update`.
+`bash tests/render/test-gateway-default-enabled-service-cnp/run.sh --update`.
 
 ## Offline caveat (label pre-filtering)
 
@@ -33,12 +33,12 @@ server-side labelSelector of the ManagedResource:
 ```yaml
 labelSelector:
   matchLabels:
-    espejote.io/managed-resource: backendtlspolicy-cnp
+    espejote.io/managed-resource: service-cnp
 ```
 
 Offline, espejote does NOT re-apply that selector. Every CNP placed in a
 scenario's `ciliumnetworkpolicies` array therefore already carries the
-`espejote.io/managed-resource: backendtlspolicy-cnp` label, exactly as the
+`espejote.io/managed-resource: service-cnp` label, exactly as the
 cluster would have delivered it — that is what makes it sweep-visible.
 Offline, espejote also does not re-apply the context's `namespace:` scoping,
 so CNP context objects must carry `namespace: test-gateway-default-enabled` themselves.

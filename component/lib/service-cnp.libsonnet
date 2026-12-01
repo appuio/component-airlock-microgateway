@@ -3,12 +3,13 @@ local kap = import 'lib/kapitan.libjsonnet';
 local inv = kap.inventory();
 local params = inv.parameters.airlock_microgateway;
 
-local mrName = 'backendtlspolicy-cnp';
-local saName = 'espejote-btlspolicy-cnp';
+local mrName = 'service-cnp';
+local saName = 'espejote-service-cnp';
 
 // Rendered CNPs are named service-name + '-' + sha256(service-name)[:20], so several
 // instances watching the same source namespace produce the same names in different
 // (their own) target namespaces; GC is label+namespace scoped, so they never interfere.
+// The hash is a suffix so the readable service-name prefix survives `kubectl get cnp`.
 local template = |||
   local esp = import 'espejote.libsonnet';
 
@@ -97,8 +98,8 @@ local template = |||
 |||;
 
 local config(instanceName) =
-  local defaultConfig = std.get(params.default, 'backendTLSPolicyCNP', {});
-  local instanceConfig = std.get(params.instances[instanceName], 'backendTLSPolicyCNP', {});
+  local defaultConfig = std.get(params.default, 'serviceCNP', {});
+  local instanceConfig = std.get(params.instances[instanceName], 'serviceCNP', {});
   std.mergePatch(defaultConfig, instanceConfig);
 
 local role(name, namespace, rules) = {
@@ -149,11 +150,11 @@ local clusterRoleBinding(name, roleName, saNamespace) = {
 
 local instanceObjects(instanceName) =
   local cfg = config(instanceName);
-  assert std.isString(cfg.sourceNamespace) && cfg.sourceNamespace != '' : 'backendTLSPolicyCNP.sourceNamespace must be set for enabled instance ' + instanceName;
+  assert std.isString(cfg.sourceNamespace) && cfg.sourceNamespace != '' : 'serviceCNP.sourceNamespace must be set for enabled instance ' + instanceName;
   local gateway = instanceName;
   local source = cfg.sourceNamespace;
   local sourceRoleName = '%s-%s' % [ saName, gateway ];
-  assert std.isString(cfg.apiVersion) && std.findSubstr('/', cfg.apiVersion) != [] : 'backendTLSPolicyCNP.apiVersion must be a group/version string for enabled instance ' + instanceName;
+  assert std.isString(cfg.apiVersion) && std.findSubstr('/', cfg.apiVersion) != [] : 'serviceCNP.apiVersion must be a group/version string for enabled instance ' + instanceName;
   local policyAPIVersion = cfg.apiVersion;
   local policyGroup = std.split(policyAPIVersion, '/')[0];
   [

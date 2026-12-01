@@ -1,10 +1,6 @@
 apiVersion: v1
 data:
   debug: |
-    backendTLSPolicyCNP:
-      apiVersion: "x-openshift.microgateway.airlock.com/v1alpha3"
-      enabled: false
-      sourceNamespace: ""
     customResponses:
       "401":
         content:
@@ -394,6 +390,10 @@ data:
       updateRedisProvider:
         hostAndPort: true
         username: true
+    serviceCNP:
+      apiVersion: "x-openshift.microgateway.airlock.com/v1alpha3"
+      enabled: false
+      sourceNamespace: ""
     sessionHandling:
       metadata:
         name: "redis-session"

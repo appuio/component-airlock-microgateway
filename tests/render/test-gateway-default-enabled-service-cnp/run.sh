@@ -7,7 +7,7 @@ DIR="${HERE#"$ROOT"/}"
 INSTANCE="${ESPEJOTE_INSTANCE:-redisSecretSync}"
 ESPEJOTE_CMD="${ESPEJOTE_CMD:-espejote}"
 NAMESPACE="test-gateway-default-enabled"
-RESOURCE="backendtlspolicy-cnp"
+RESOURCE="service-cnp"
 UPDATE=0
 if [ "${1:-}" = "--update" ]; then UPDATE=1; fi
 
