@@ -5,7 +5,7 @@
     annotations:
       espejote.io/source-service: external-backend
     labels:
-      espejote.io/managed-resource: backendtlspolicy-cnp
+      espejote.io/managed-resource: service-cnp
     name: external-backend-c29b21042dea9eac0e6a
     namespace: test-gateway-default-enabled
   spec:
@@ -25,37 +25,21 @@
   kind: CiliumNetworkPolicy
   metadata:
     annotations:
-      espejote.io/source-service: loose-end
+      espejote.io/source-service: external-backend-2
     labels:
-      espejote.io/managed-resource: backendtlspolicy-cnp
-    name: loose-end-46c0ef1fda413a403b89
+      espejote.io/managed-resource: service-cnp
+    name: external-backend-2-cd26f55d9469332f8427
     namespace: test-gateway-default-enabled
   spec:
     egress:
     - toFQDNs:
-      - matchName: stray.example.org
+      - matchName: us.api.example.org
       toPorts:
       - ports:
-        - port: "443"
-          protocol: TCP
         - port: "8443"
           protocol: TCP
-    endpointSelector:
-      matchLabels:
-        gateway.networking.k8s.io/gateway-name: test-gateway-default-enabled
-- apiVersion: cilium.io/v2
-  kind: CiliumNetworkPolicy
-  metadata:
-    annotations:
-      espejote.io/source-service: portless
-    labels:
-      espejote.io/managed-resource: backendtlspolicy-cnp
-    name: portless-4455138c4b5ea68d9a4e
-    namespace: test-gateway-default-enabled
-  spec:
-    egress:
-    - toFQDNs:
-      - matchName: portless.example.org
+        serverNames:
+        - api.example.org
     endpointSelector:
       matchLabels:
         gateway.networking.k8s.io/gateway-name: test-gateway-default-enabled

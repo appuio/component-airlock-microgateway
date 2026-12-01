@@ -172,14 +172,14 @@ kubectl -n <instance> annotate managedresource redis-secret-sync touch="$(date +
 
 Any annotation works for that.
 
-== `backendTLSPolicyCNP`
+== `serviceCNP`
 
 [horizontal]
 type:: object
 default:: `enabled: false`, `sourceNamespace: ""`, `apiVersion: "x-openshift.microgateway.airlock.com/v1alpha3"`
 
-Configures the Espejote `ManagedResource` that turns BackendTLSPolicies and
-ExternalName Services from the `sourceNamespace` into CiliumNetworkPolicies
+Configures the Espejote `ManagedResource` that turns ExternalName Services and
+their BackendTLSPolicies from the `sourceNamespace` into CiliumNetworkPolicies
 in the gateway instance namespace, so gateway pods can reach external backends
 through Cilium's DNS/SNI egress enforcement.
 
@@ -189,15 +189,15 @@ Read access to the source namespace is granted via a per-instance
 ClusterRole/ClusterRoleBinding (cluster-scoped, read-only), because ArgoCD does
 not manage the source namespace.
 
-=== `backendTLSPolicyCNP.enabled`
+=== `serviceCNP.enabled`
 
 [horizontal]
 type:: boolean
 default:: `false`
 
-Enables the BackendTLSPolicy to CiliumNetworkPolicy rendering for an instance.
+Enables the Service to CiliumNetworkPolicy rendering for an instance.
 
-=== `backendTLSPolicyCNP.sourceNamespace`
+=== `serviceCNP.sourceNamespace`
 
 [horizontal]
 type:: string
@@ -207,7 +207,7 @@ The namespace where the ExternalName Services and BackendTLSPolicies live that
 gateway pods need to egress to.
 Must be set when `enabled` is `true`.
 
-=== `backendTLSPolicyCNP.apiVersion`
+=== `serviceCNP.apiVersion`
 
 [horizontal]
 type:: string
@@ -254,7 +254,7 @@ instances:
             secretName: redis-creds-connection
             key: tls.key
   my-gateway:
-    backendTLSPolicyCNP:
+    serviceCNP:
       enabled: true
       sourceNamespace: my-app-namespace
 ----

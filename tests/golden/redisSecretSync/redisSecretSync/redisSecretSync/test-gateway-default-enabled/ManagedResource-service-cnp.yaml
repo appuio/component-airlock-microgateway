@@ -1,7 +1,7 @@
 apiVersion: espejote.io/v1alpha1
 kind: ManagedResource
 metadata:
-  name: backendtlspolicy-cnp
+  name: service-cnp
   namespace: test-gateway-default-enabled
 spec:
   context:
@@ -21,10 +21,10 @@ spec:
         kind: CiliumNetworkPolicy
         labelSelector:
           matchLabels:
-            espejote.io/managed-resource: backendtlspolicy-cnp
+            espejote.io/managed-resource: service-cnp
         namespace: test-gateway-default-enabled
   serviceAccountRef:
-    name: espejote-btlspolicy-cnp
+    name: espejote-service-cnp
   template: |
     local esp = import 'espejote.libsonnet';
 
@@ -57,7 +57,7 @@ spec:
         metadata: {
           name: hashed,
           namespace: 'test-gateway-default-enabled',
-          labels: { 'espejote.io/managed-resource': 'backendtlspolicy-cnp' },
+          labels: { 'espejote.io/managed-resource': 'service-cnp' },
           annotations: { 'espejote.io/source-service': svc.metadata.name },
         },
         spec: {

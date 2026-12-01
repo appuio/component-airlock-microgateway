@@ -1,10 +1,10 @@
 // main template for airlock-microgateway
 local kube = import 'kube-ssa-compat.libsonnet';
 local gw = import 'lib/airlock-microgateway-operator.libsonnet';
-local btlspolicycnp = import 'lib/backendtlspolicy-cnp.libsonnet';
 local com = import 'lib/commodore.libjsonnet';
 local kap = import 'lib/kapitan.libjsonnet';
 local redisSecretSync = import 'lib/redis-secret-sync.libsonnet';
+local serviceCNP = import 'lib/service-cnp.libsonnet';
 
 local inv = kap.inventory();
 
@@ -232,7 +232,7 @@ local instanceObjects(instance) =
     resource('sessionHandling', gw.SessionHandling, instance.key),
     redisProviderFor(instance.key),
   ] + gatewayCNPs(instance)
-  + btlspolicycnp.forInstance(instance.key)
+  + serviceCNP.forInstance(instance.key)
   + redisSecretSync.resources(instance.key, redisProviderFor(instance.key))
   + (if has_hpa then [ std.mergePatch(hpaObj, { enabled: null }) ] else []);
 

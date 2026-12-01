@@ -94,7 +94,7 @@ parameters:
       egressNetpol: {}
       httpRedirect: {}
       customResponses: {}
-      backendTLSPolicyCNP:
+      serviceCNP:
         enabled: false
         sourceNamespace: ""
         apiVersion: "x-openshift.microgateway.airlock.com/v1alpha3"

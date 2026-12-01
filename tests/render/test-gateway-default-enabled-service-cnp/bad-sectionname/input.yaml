@@ -41,7 +41,7 @@ context:
           name: external-backend-c29b21042dea9eac0e6a
           namespace: test-gateway-default-enabled
           labels:
-            espejote.io/managed-resource: backendtlspolicy-cnp
+            espejote.io/managed-resource: service-cnp
         spec:
           endpointSelector:
             matchLabels:
