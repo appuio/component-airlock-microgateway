@@ -49,7 +49,9 @@ spec:
       );
 
     local cnpBody(svc, egress) =
-      local hash = std.substr(std.sha256(svc.metadata.name), 0, 20);
+      // distinguisher = apiGroup/kind/namespace; group and kind are constants: core v1 Services only.
+      local distinguisher = std.join('/', [ '', 'Service', svc.metadata.namespace ]);
+      local hash = std.substr(std.sha256(distinguisher), 0, 20);
       local hashed = std.substr(svc.metadata.name, 0, 63 - std.length(hash) - 1) + '-' + hash;
       {
         apiVersion: 'cilium.io/v2',

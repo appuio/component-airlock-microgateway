@@ -3,11 +3,11 @@
   kind: CiliumNetworkPolicy
   metadata:
     annotations:
-      espejote.io/source-namespace: source
+      espejote.io/source-namespace: other-source
       espejote.io/source-service: external-backend
     labels:
       espejote.io/managed-resource: service-cnp
-    name: external-backend-c29b21042dea9eac0e6a
+    name: external-backend-363d1d8104aed4cd397c
     namespace: test-gateway-default-enabled
   spec:
     egress:
@@ -30,7 +30,7 @@
       espejote.io/source-service: loose-end
     labels:
       espejote.io/managed-resource: service-cnp
-    name: loose-end-46c0ef1fda413a403b89
+    name: loose-end-78bb7e4998225a1f7473
     namespace: test-gateway-default-enabled
   spec:
     egress:
@@ -53,7 +53,7 @@
       espejote.io/source-service: portless
     labels:
       espejote.io/managed-resource: service-cnp
-    name: portless-4455138c4b5ea68d9a4e
+    name: portless-78bb7e4998225a1f7473
     namespace: test-gateway-default-enabled
   spec:
     egress:

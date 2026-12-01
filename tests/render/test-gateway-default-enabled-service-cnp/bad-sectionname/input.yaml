@@ -38,7 +38,7 @@ context:
       - apiVersion: cilium.io/v2
         kind: CiliumNetworkPolicy
         metadata:
-          name: external-backend-c29b21042dea9eac0e6a
+          name: external-backend-78bb7e4998225a1f7473
           namespace: test-gateway-default-enabled
           labels:
             espejote.io/managed-resource: service-cnp
