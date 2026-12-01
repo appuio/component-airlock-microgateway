@@ -1,7 +1,9 @@
 # Scenario dns-class — referenced service renders the SNI CNP; the unreferenced
 # ExternalName loose-end renders a DNS CNP over ALL its ports (443 + 8443, no
 # serverNames); the portless ExternalName portless renders the unrestricted
-# toFQDNs-only fallback.
+# toFQDNs-only fallback. external-backend lives in other-source (unlike every
+# other case) to prove the namespace is the name hash's distinguisher: same
+# service name, different namespace, so a different hash suffix than happy-path.
 triggers:
   - {}
 context:
@@ -11,7 +13,7 @@ context:
         kind: Service
         metadata:
           name: external-backend
-          namespace: source
+          namespace: other-source
         spec:
           type: ExternalName
           externalName: eu.api.example.org

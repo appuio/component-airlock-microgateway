@@ -1,6 +1,6 @@
 # Scenario orphan-prune — two labeled CNPs whose names match the rendered
 # hashes survive (deletion keys off names only, so the stale-spec
-# external-backend-2 copy — named external-backend-2-cd26f55d9469332f8427 — is updated, not
+# external-backend-2 copy — named external-backend-2-78bb7e4998225a1f7473 — is updated, not
 # pruned); the legacy policy-named external-backend-tls leftover is the only
 # prune.
 triggers:
@@ -52,7 +52,7 @@ context:
       - apiVersion: cilium.io/v2
         kind: CiliumNetworkPolicy
         metadata:
-          name: external-backend-c29b21042dea9eac0e6a
+          name: external-backend-78bb7e4998225a1f7473
           namespace: test-gateway-default-enabled
           labels:
             espejote.io/managed-resource: service-cnp
@@ -72,7 +72,7 @@ context:
       - apiVersion: cilium.io/v2
         kind: CiliumNetworkPolicy
         metadata:
-          name: external-backend-2-cd26f55d9469332f8427
+          name: external-backend-2-78bb7e4998225a1f7473
           namespace: test-gateway-default-enabled
           labels:
             espejote.io/managed-resource: service-cnp

@@ -6,10 +6,6 @@ local params = inv.parameters.airlock_microgateway;
 local mrName = 'service-cnp';
 local saName = 'espejote-service-cnp';
 
-// Rendered CNPs are named service-name + '-' + sha256(service-name)[:20], so several
-// instances watching the same source namespace produce the same names in different
-// (their own) target namespaces; GC is label+namespace scoped, so they never interfere.
-// The hash is a suffix so the readable service-name prefix survives `kubectl get cnp`.
 local template = |||
   local esp = import 'espejote.libsonnet';
 
@@ -34,7 +30,9 @@ local template = |||
     );
 
   local cnpBody(svc, egress) =
-    local hash = std.substr(std.sha256(svc.metadata.name), 0, 20);
+    // distinguisher = apiGroup/kind/namespace; group and kind are constants: core v1 Services only.
+    local distinguisher = std.join('/', [ '', 'Service', svc.metadata.namespace ]);
+    local hash = std.substr(std.sha256(distinguisher), 0, 20);
     local hashed = std.substr(svc.metadata.name, 0, 63 - std.length(hash) - 1) + '-' + hash;
     {
       apiVersion: 'cilium.io/v2',

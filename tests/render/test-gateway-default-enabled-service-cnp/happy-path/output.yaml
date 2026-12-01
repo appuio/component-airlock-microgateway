@@ -7,7 +7,7 @@
       espejote.io/source-service: external-backend
     labels:
       espejote.io/managed-resource: service-cnp
-    name: external-backend-c29b21042dea9eac0e6a
+    name: external-backend-78bb7e4998225a1f7473
     namespace: test-gateway-default-enabled
   spec:
     egress:
@@ -30,7 +30,7 @@
       espejote.io/source-service: external-backend-2
     labels:
       espejote.io/managed-resource: service-cnp
-    name: external-backend-2-cd26f55d9469332f8427
+    name: external-backend-2-78bb7e4998225a1f7473
     namespace: test-gateway-default-enabled
   spec:
     egress:
