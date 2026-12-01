@@ -3,6 +3,7 @@
   kind: CiliumNetworkPolicy
   metadata:
     annotations:
+      espejote.io/source-namespace: source
       espejote.io/source-service: external-backend
     labels:
       espejote.io/managed-resource: service-cnp
