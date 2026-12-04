@@ -1,0 +1,68 @@
+# Scenario multiport-wrong-refs — a policy whose 2 targetRefs use sectionNames
+# (nope, missing) matching no port of the 3-port service; both refs are dropped,
+# so the render is null and the pre-existing labeled CNP is deleted.
+triggers:
+  - {}
+context:
+  - name: services
+    resources:
+      - apiVersion: v1
+        kind: Service
+        metadata:
+          name: multi-backend
+          namespace: source
+        spec:
+          type: ExternalName
+          externalName: multi.api.example.org
+          ports:
+            - name: https
+              port: 443
+              protocol: TCP
+            - name: grpc
+              port: 8443
+              protocol: TCP
+            - name: metrics
+              port: 9090
+              protocol: TCP
+  - name: backendtlspolicies
+    resources:
+      - apiVersion: gateway.networking.k8s.io/v1
+        kind: BackendTLSPolicy
+        metadata:
+          name: multi-backend-tls
+          namespace: source
+        spec:
+          targetRefs:
+            - group: ""
+              kind: Service
+              name: multi-backend
+              sectionName: nope
+            - group: ""
+              kind: Service
+              name: multi-backend
+              sectionName: missing
+          validation:
+            hostname: api.example.org
+  - name: ciliumnetworkpolicies
+    resources:
+      - apiVersion: cilium.io/v2
+        kind: CiliumNetworkPolicy
+        metadata:
+          name: multi-backend-78bb7e4998225a1f7473
+          namespace: test-gateway-default-enabled
+          labels:
+            espejote.io/managed-resource: service-cnp
+        spec:
+          endpointSelector:
+            matchLabels:
+              gateway.networking.k8s.io/gateway-name: test-gateway-default-enabled
+          egress:
+            - toFQDNs:
+                - matchName: stale.api.example.org
+              toPorts:
+                - ports:
+                    - port: "1234"
+                      protocol: TCP
+                  serverNames:
+                    - stale.example.org
+libraries: {}

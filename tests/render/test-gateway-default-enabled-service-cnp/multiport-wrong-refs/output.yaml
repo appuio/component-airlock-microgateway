@@ -1,0 +1,24 @@
+---
+- null
+- __internal_use_espejote_lib_deletion:
+    delete: true
+  apiVersion: cilium.io/v2
+  kind: CiliumNetworkPolicy
+  metadata:
+    labels:
+      espejote.io/managed-resource: service-cnp
+    name: multi-backend-78bb7e4998225a1f7473
+    namespace: test-gateway-default-enabled
+  spec:
+    egress:
+    - toFQDNs:
+      - matchName: stale.api.example.org
+      toPorts:
+      - ports:
+        - port: "1234"
+          protocol: TCP
+        serverNames:
+        - stale.example.org
+    endpointSelector:
+      matchLabels:
+        gateway.networking.k8s.io/gateway-name: test-gateway-default-enabled

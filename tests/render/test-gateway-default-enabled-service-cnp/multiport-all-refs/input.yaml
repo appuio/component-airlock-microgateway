@@ -1,0 +1,52 @@
+# Scenario multiport-all-refs — one policy with 3 targetRefs, one sectionName
+# per port of the 3-port ExternalName service; each ref becomes its own egress
+# entry carrying serverNames, so the CNP targets all 3 ports (443, 8443, 9090).
+triggers:
+  - {}
+context:
+  - name: services
+    resources:
+      - apiVersion: v1
+        kind: Service
+        metadata:
+          name: multi-backend
+          namespace: source
+        spec:
+          type: ExternalName
+          externalName: multi.api.example.org
+          ports:
+            - name: https
+              port: 443
+              protocol: TCP
+            - name: grpc
+              port: 8443
+              protocol: TCP
+            - name: metrics
+              port: 9090
+              protocol: TCP
+  - name: backendtlspolicies
+    resources:
+      - apiVersion: gateway.networking.k8s.io/v1
+        kind: BackendTLSPolicy
+        metadata:
+          name: multi-backend-tls
+          namespace: source
+        spec:
+          targetRefs:
+            - group: ""
+              kind: Service
+              name: multi-backend
+              sectionName: https
+            - group: ""
+              kind: Service
+              name: multi-backend
+              sectionName: grpc
+            - group: ""
+              kind: Service
+              name: multi-backend
+              sectionName: metrics
+          validation:
+            hostname: api.example.org
+  - name: ciliumnetworkpolicies
+    resources: []
+libraries: {}
