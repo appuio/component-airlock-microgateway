@@ -1,0 +1,44 @@
+# Scenario multiport-no-sectionname — the policy's single targetRef has no
+# sectionName key, so it selects the WHOLE service: the CNP targets all 3 ports
+# (443, 8443, 9090) in ONE egress entry carrying serverNames — the structural
+# contrast to multiport-all-refs (1×3 ports vs 3×1 entries).
+triggers:
+  - {}
+context:
+  - name: services
+    resources:
+      - apiVersion: v1
+        kind: Service
+        metadata:
+          name: multi-backend
+          namespace: source
+        spec:
+          type: ExternalName
+          externalName: multi.api.example.org
+          ports:
+            - name: https
+              port: 443
+              protocol: TCP
+            - name: grpc
+              port: 8443
+              protocol: TCP
+            - name: metrics
+              port: 9090
+              protocol: TCP
+  - name: backendtlspolicies
+    resources:
+      - apiVersion: gateway.networking.k8s.io/v1
+        kind: BackendTLSPolicy
+        metadata:
+          name: multi-backend-tls
+          namespace: source
+        spec:
+          targetRefs:
+            - group: ""
+              kind: Service
+              name: multi-backend
+          validation:
+            hostname: api.example.org
+  - name: ciliumnetworkpolicies
+    resources: []
+libraries: {}

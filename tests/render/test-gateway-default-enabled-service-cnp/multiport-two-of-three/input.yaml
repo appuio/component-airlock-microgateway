@@ -1,0 +1,48 @@
+# Scenario multiport-two-of-three — one policy with 2 targetRefs (sectionNames
+# https, grpc) selects only 2 of the 3 ports; the CNP contains ONLY ports 443
+# and 8443 and 9090 never appears.
+triggers:
+  - {}
+context:
+  - name: services
+    resources:
+      - apiVersion: v1
+        kind: Service
+        metadata:
+          name: multi-backend
+          namespace: source
+        spec:
+          type: ExternalName
+          externalName: multi.api.example.org
+          ports:
+            - name: https
+              port: 443
+              protocol: TCP
+            - name: grpc
+              port: 8443
+              protocol: TCP
+            - name: metrics
+              port: 9090
+              protocol: TCP
+  - name: backendtlspolicies
+    resources:
+      - apiVersion: gateway.networking.k8s.io/v1
+        kind: BackendTLSPolicy
+        metadata:
+          name: multi-backend-tls
+          namespace: source
+        spec:
+          targetRefs:
+            - group: ""
+              kind: Service
+              name: multi-backend
+              sectionName: https
+            - group: ""
+              kind: Service
+              name: multi-backend
+              sectionName: grpc
+          validation:
+            hostname: api.example.org
+  - name: ciliumnetworkpolicies
+    resources: []
+libraries: {}

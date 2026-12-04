@@ -1,0 +1,31 @@
+# Scenario multiport-no-policy — no BackendTLSPolicy references the 3-port
+# ExternalName service, so it renders a single DNS-class CNP targeting ALL 3
+# ports (443, 8443, 9090) with no serverNames anywhere.
+triggers:
+  - {}
+context:
+  - name: services
+    resources:
+      - apiVersion: v1
+        kind: Service
+        metadata:
+          name: multi-backend
+          namespace: source
+        spec:
+          type: ExternalName
+          externalName: multi.api.example.org
+          ports:
+            - name: https
+              port: 443
+              protocol: TCP
+            - name: grpc
+              port: 8443
+              protocol: TCP
+            - name: metrics
+              port: 9090
+              protocol: TCP
+  - name: backendtlspolicies
+    resources: []
+  - name: ciliumnetworkpolicies
+    resources: []
+libraries: {}
