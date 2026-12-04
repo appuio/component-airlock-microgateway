@@ -97,5 +97,5 @@ parameters:
       serviceCNP:
         enabled: false
         sourceNamespace: ""
-        apiVersion: "x-openshift.microgateway.airlock.com/v1alpha3"
+        apiVersion: "gateway.networking.k8s.io/v1"
     instances: {}

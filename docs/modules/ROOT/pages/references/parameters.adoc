@@ -176,7 +176,7 @@ Any annotation works for that.
 
 [horizontal]
 type:: object
-default:: `enabled: false`, `sourceNamespace: ""`, `apiVersion: "x-openshift.microgateway.airlock.com/v1alpha3"`
+default:: `enabled: false`, `sourceNamespace: ""`, `apiVersion: "gateway.networking.k8s.io/v1"`
 
 Configures the Espejote `ManagedResource` that turns ExternalName Services and
 their BackendTLSPolicies from the `sourceNamespace` into CiliumNetworkPolicies
@@ -211,7 +211,7 @@ Must be set when `enabled` is `true`.
 
 [horizontal]
 type:: string
-default:: `x-openshift.microgateway.airlock.com/v1alpha3`
+default:: `gateway.networking.k8s.io/v1`
 
 The group/version of the BackendTLSPolicy CRD to watch in the source namespace.
 The RBAC ClusterRole for reading BackendTLSPolicies automatically uses the
