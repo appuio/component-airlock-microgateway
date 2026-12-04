@@ -315,7 +315,7 @@ data:
         hostAndPort: true
         username: true
     serviceCNP:
-      apiVersion: "x-openshift.microgateway.airlock.com/v1alpha3"
+      apiVersion: "gateway.networking.k8s.io/v1"
       enabled: false
       sourceNamespace: ""
     sessionHandling:
