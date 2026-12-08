@@ -30,6 +30,10 @@ spec:
 
     local sniEnabled(svc) =
       std.get(std.get(svc.metadata, 'labels', {}), 'microgateway.vshn.io/enable-sni-check', 'true') != 'false';
+    local cidrKey = 'microgateway.vshn.io/network-policy-egress-to-cidr';
+    local destOf(svc) =
+      local ann = std.get(std.get(svc.metadata, 'annotations', {}), cidrKey, null);
+      if ann == null then { toFQDNs: [ { matchName: svc.spec.externalName } ] } else { toCIDR: std.parseJson(ann) };
     local portsFor(ref, svc) =
       if std.objectHasAll(ref, 'sectionName') && ref.sectionName != null && ref.sectionName != '' then
         [ p for p in svc.spec.ports if std.objectHasAll(p, 'name') && p.name == ref.sectionName ]
@@ -73,8 +77,8 @@ spec:
         },
       };
 
-    local egressEntry(svc, ports, serverNames) =
-      { toFQDNs: [ { matchName: svc.spec.externalName } ] }
+    local egressEntry(dest, ports, serverNames) =
+      dest
       + (if std.length(ports) == 0 then {} else {
            toPorts: [ {
              ports: [
@@ -87,11 +91,11 @@ spec:
     local dnsCnp(svc) =
       local ports = std.get(svc.spec, 'ports', []);
       local emptyServerNames = [];
-      cnpBody(svc, [ egressEntry(svc, ports, emptyServerNames) ]);
+      cnpBody(svc, [ egressEntry(destOf(svc), ports, emptyServerNames) ]);
 
     local policyCnp(svc, binds) =
       local entries = [
-        egressEntry(svc, portsFor(b.ref, svc), if sniEnabled(svc) then [ b.hostname ] else [])
+        egressEntry(destOf(svc), portsFor(b.ref, svc), if sniEnabled(svc) then [ b.hostname ] else [])
         for b in binds
         if std.objectHasAll(svc.spec, 'ports') && std.length(portsFor(b.ref, svc)) > 0
       ];

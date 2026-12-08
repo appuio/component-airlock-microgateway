@@ -217,6 +217,29 @@ The group/version of the BackendTLSPolicy CRD to watch in the source namespace.
 The RBAC ClusterRole for reading BackendTLSPolicies automatically uses the
 group part of this value.
 
+=== Service annotation `microgateway.vshn.io/network-policy-egress-to-cidr`
+
+Per service, the DNS-based egress rules (`toFQDNs`) can be replaced with fixed
+CIDRs (`toCIDR`) by annotating the ExternalName Service. The value must be a
+JSON array of strings:
+
+[source,yaml]
+----
+metadata:
+  annotations:
+    microgateway.vshn.io/network-policy-egress-to-cidr: '["2001:db8::1/128", "10.0.0.1/32"]'
+----
+
+The annotation applies to the DNS-based CNP as well as to CNPs rendered from
+BackendTLSPolicy bindings; `toPorts` and `serverNames` (SNI) logic is
+unchanged.
+
+The value is passed through without validation: invalid CIDR entries make the
+Kubernetes API server / Cilium reject the CiliumNetworkPolicy (check the
+espejote `ManagedResource` sync status); a value that is not valid JSON makes
+the template render fail entirely, so no policies of that gateway update until
+the annotation is fixed.
+
 == Example
 
 [source,yaml]

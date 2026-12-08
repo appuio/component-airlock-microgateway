@@ -1,0 +1,37 @@
+# Scenario cidr-invalid-json — invalid JSON annotation aborts the whole render (documented pass-through hazard, no validation): espejote reports an error, no CNPs are produced.
+triggers:
+  - {}
+context:
+  - name: services
+    resources:
+      - apiVersion: v1
+        kind: Service
+        metadata:
+          name: bad-json
+          namespace: source
+          annotations:
+            microgateway.vshn.io/network-policy-egress-to-cidr: 'oops'
+        spec:
+          type: ExternalName
+          externalName: eu.api.example.org
+          ports:
+            - port: 443
+              protocol: TCP
+      - apiVersion: v1
+        kind: Service
+        metadata:
+          name: healthy-annotated
+          namespace: source
+          annotations:
+            microgateway.vshn.io/network-policy-egress-to-cidr: '["10.0.0.0/24"]'
+        spec:
+          type: ExternalName
+          externalName: us.api.example.org
+          ports:
+            - port: 443
+              protocol: TCP
+  - name: backendtlspolicies
+    resources: []
+  - name: ciliumnetworkpolicies
+    resources: []
+libraries: {}

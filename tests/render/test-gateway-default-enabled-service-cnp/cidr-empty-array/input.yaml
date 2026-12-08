@@ -1,0 +1,37 @@
+# Scenario cidr-empty-array — annotation '[]' is a valid JSON array of strings
+# and is passed through verbatim: the CNP renders an empty toCIDR list.
+# The unannotated healthy service still renders the DNS fallback.
+triggers:
+  - {}
+context:
+  - name: services
+    resources:
+      - apiVersion: v1
+        kind: Service
+        metadata:
+          name: empty-cidrs
+          namespace: source
+          annotations:
+            microgateway.vshn.io/network-policy-egress-to-cidr: '[]'
+        spec:
+          type: ExternalName
+          externalName: eu.api.example.org
+          ports:
+            - port: 443
+              protocol: TCP
+      - apiVersion: v1
+        kind: Service
+        metadata:
+          name: healthy-backend
+          namespace: source
+        spec:
+          type: ExternalName
+          externalName: us.api.example.org
+          ports:
+            - port: 443
+              protocol: TCP
+  - name: backendtlspolicies
+    resources: []
+  - name: ciliumnetworkpolicies
+    resources: []
+libraries: {}
