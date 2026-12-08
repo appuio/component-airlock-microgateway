@@ -1,0 +1,50 @@
+# Scenario cidr-policy-path — ExternalName service with a valid egress-to-cidr
+# annotation and a BackendTLSPolicy binding: toCIDR replaces toFQDNs in the
+# policy path entry too, while toPorts and serverNames (SNI) stay untouched.
+# The unannotated healthy service still renders the DNS fallback.
+triggers:
+  - {}
+context:
+  - name: services
+    resources:
+      - apiVersion: v1
+        kind: Service
+        metadata:
+          name: cidr-backend
+          namespace: source
+          annotations:
+            microgateway.vshn.io/network-policy-egress-to-cidr: '["2001:db8::1/128", "10.0.0.1/32"]'
+        spec:
+          type: ExternalName
+          externalName: eu.api.example.org
+          ports:
+            - port: 443
+              protocol: TCP
+      - apiVersion: v1
+        kind: Service
+        metadata:
+          name: healthy-backend
+          namespace: source
+        spec:
+          type: ExternalName
+          externalName: us.api.example.org
+          ports:
+            - port: 443
+              protocol: TCP
+  - name: backendtlspolicies
+    resources:
+      - apiVersion: gateway.networking.k8s.io/v1
+        kind: BackendTLSPolicy
+        metadata:
+          name: cidr-backend-tls
+          namespace: source
+        spec:
+          targetRefs:
+            - group: ""
+              kind: Service
+              name: cidr-backend
+          validation:
+            hostname: api.example.org
+  - name: ciliumnetworkpolicies
+    resources: []
+libraries: {}

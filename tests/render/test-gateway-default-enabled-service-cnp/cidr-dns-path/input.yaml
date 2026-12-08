@@ -1,0 +1,40 @@
+# Scenario cidr-dns-path — ExternalName service with a structurally valid
+# egress-to-cidr annotation renders toCIDR (verbatim CIDRs) + toPorts over all
+# service ports, no toFQDNs; the annotated service has no BackendTLSPolicy
+# (DNS path). The unannotated healthy service still renders the DNS fallback.
+triggers:
+  - {}
+context:
+  - name: services
+    resources:
+      - apiVersion: v1
+        kind: Service
+        metadata:
+          name: cidr-backend
+          namespace: source
+          annotations:
+            microgateway.vshn.io/network-policy-egress-to-cidr: '["2001:db8::1/128", "10.0.0.1/32"]'
+        spec:
+          type: ExternalName
+          externalName: eu.api.example.org
+          ports:
+            - port: 443
+              protocol: TCP
+            - port: 8443
+              protocol: TCP
+      - apiVersion: v1
+        kind: Service
+        metadata:
+          name: healthy-backend
+          namespace: source
+        spec:
+          type: ExternalName
+          externalName: us.api.example.org
+          ports:
+            - port: 443
+              protocol: TCP
+  - name: backendtlspolicies
+    resources: []
+  - name: ciliumnetworkpolicies
+    resources: []
+libraries: {}
