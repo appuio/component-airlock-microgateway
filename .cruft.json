@@ -1,6 +1,6 @@
 {
   "template": "https://github.com/projectsyn/commodore-component-template.git",
-  "commit": "0beeff331c57a671ca982cd2e9bb84d429031d32",
+  "commit": "0467318f7556e7003d16ce74a483f3a0be108f81",
   "checkout": "main",
   "context": {
     "cookiecutter": {
@@ -25,7 +25,7 @@
       "github_name": "component-airlock-microgateway",
       "github_url": "https://github.com/appuio/component-airlock-microgateway",
       "_template": "https://github.com/projectsyn/commodore-component-template.git",
-      "_commit": "0beeff331c57a671ca982cd2e9bb84d429031d32"
+      "_commit": "0467318f7556e7003d16ce74a483f3a0be108f81"
     }
   },
   "directory": null
